@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-GREAT BENDAHARA — SMK Merdeka Bandung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =============================================
+     PAGE: LOGIN
+     ============================================= -->
+<div id="page-login" class="page active">
+  <div class="login-header">
+    <div class="login-brand">
+      <div class="brand-icon">E</div>
+      E-GREAT BENDAHARA
+    </div>
+    <span class="login-school">SMK Merdeka Bandung</span>
+  </div>
+
+  <div class="login-card">
+    <div class="login-logo">E</div>
+    <div class="login-title">Selamat datang</div>
+    <div class="login-subtitle">Masuk untuk mengelola keuangan kelas</div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input type="text" class="form-control" placeholder="masukkan username..." />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" value="••••••••" />
+    </div>
+
+    <div class="form-group">
+      <span class="role-label">Masuk sebagai</span>
+      <div class="role-group">
+        <button class="role-btn active" id="role-admin" onclick="selectRole('admin')">Admin</button>
+        <button class="role-btn" id="role-bendahara" onclick="selectRole('bendahara')">Bendahara</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="doLogin()">Masuk</button>
+  </div>
+</div>
+
+
+<!-- =============================================
+     PAGE: ADMIN
+     ============================================= -->
+<div id="page-admin" class="page app-layout">
+
+  <!-- Sidebar Admin -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">E</div>
+      E-GREAT BENDAHARA
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" onclick="showAdminSection('dashboard')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="showAdminSection('users')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Kelola User
+      </div>
+      <div class="nav-item" onclick="showAdminSection('kategori')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        Kategori
+      </div>
+      <div class="nav-item" onclick="showAdminSection('laporan')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Laporan
+      </div>
+      <div class="nav-section-label">Sistem</div>
+      <div class="nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Backup Data
+      </div>
+      <div class="nav-item logout" onclick="goToLogin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Admin -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title" id="admin-page-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="user-badge">
+          <div class="avatar admin">AD</div>
+          Admin Panel
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- === ADMIN: DASHBOARD === -->
+      <section id="admin-dashboard" class="admin-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-label">Total User</div>
+            <div class="stat-value">12</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="stat-label">Pemasukan</div>
+            <div class="stat-value income">Rp 4.500.000</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            </div>
+            <div class="stat-label">Pengeluaran</div>
+            <div class="stat-value expense">Rp 2.100.000</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="stat-label">Saldo Kas</div>
+            <div class="stat-value balance">Rp 2.400.000</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Transaksi terbaru</div>
+            <span class="link-all">Lihat semua</span>
+          </div>
+          <div class="card-body">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Jenis</th>
+                  <th>Jumlah</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tx-date">20 Apr</span></td>
+                  <td><span class="tx-desc">Iuran bulan April</span></td>
+                  <td><span class="badge badge-income">Pemasukan</span></td>
+                  <td><span class="tx-amount plus">+Rp 500.000</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tx-date">18 Apr</span></td>
+                  <td><span class="tx-desc">Beli alat tulis</span></td>
+                  <td><span class="badge badge-expense">Pengeluaran</span></td>
+                  <td><span class="tx-amount minus">−Rp 150.000</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tx-date">15 Apr</span></td>
+                  <td><span class="tx-desc">Fotokopi materi</span></td>
+                  <td><span class="badge badge-expense">Pengeluaran</span></td>
+                  <td><span class="tx-amount minus">−Rp 50.000</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tx-date">10 Apr</span></td>
+                  <td><span class="tx-desc">Iuran tambahan</span></td>
+                  <td><span class="badge badge-income">Pemasukan</span></td>
+                  <td><span class="tx-amount plus">+Rp 200.000</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- === ADMIN: KELOLA USER === -->
+      <section id="admin-users" class="admin-section" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Daftar Pengguna</div>
+            <button class="btn btn-add">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah User
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="user-row">
+              <div class="user-initials color-r">R</div>
+              <div class="user-info">
+                <div class="user-name">Rashya</div>
+              </div>
+              <span class="badge badge-bendahara">Bendahara</span>
+              <div class="user-actions">
+                <button class="btn btn-sm btn-outline">Edit</button>
+                <button class="btn btn-sm btn-danger-outline">Hapus</button>
+              </div>
+            </div>
+            <div class="user-row">
+              <div class="user-initials color-a">A</div>
+              <div class="user-info">
+                <div class="user-name">Ahmad</div>
+              </div>
+              <span class="badge badge-bendahara">Bendahara</span>
+              <div class="user-actions">
+                <button class="btn btn-sm btn-outline">Edit</button>
+                <button class="btn btn-sm btn-danger-outline">Hapus</button>
+              </div>
+            </div>
+            <div class="user-row">
+              <div class="user-initials color-s">S</div>
+              <div class="user-info">
+                <div class="user-name">Siti</div>
+              </div>
+              <span class="badge badge-bendahara">Bendahara</span>
+              <div class="user-actions">
+                <button class="btn btn-sm btn-outline">Edit</button>
+                <button class="btn btn-sm btn-danger-outline">Hapus</button>
+              </div>
+            </div>
+            <div class="user-row">
+              <div class="user-initials color-b">B</div>
+              <div class="user-info">
+                <div class="user-name">Budi</div>
+              </div>
+              <span class="badge badge-admin">Admin</span>
+              <div class="user-actions">
+                <button class="btn btn-sm btn-outline">Edit</button>
+                <button class="btn btn-sm btn-danger-outline">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === ADMIN: KATEGORI === -->
+      <section id="admin-kategori" class="admin-section" style="display:none;">
+        <div class="category-grid">
+          <!-- Pemasukan -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Kategori Pemasukan</div>
+              <button class="btn btn-add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Tambah
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="category-item">
+                <div class="category-name">
+                  <div class="cat-dot income"></div>
+                  Iuran kelas
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-danger-outline">Hapus</button>
+                </div>
+              </div>
+              <div class="category-item">
+                <div class="category-name">
+                  <div class="cat-dot income"></div>
+                  Donasi
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-danger-outline">Hapus</button>
+                </div>
+              </div>
+              <div class="category-item">
+                <div class="category-name">
+                  <div class="cat-dot income"></div>
+                  Dana kegiatan
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-danger-outline">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengeluaran -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Kategori Pengeluaran</div>
+              <button class="btn btn-add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Tambah
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="category-item">
+                <div class="category-name">
+                  <div class="cat-dot expense"></div>
+                  Alat tulis
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-danger-outline">Hapus</button>
+                </div>
+              </div>
+              <div class="category-item">
+                <div class="category-name">
+                  <div class="cat-dot expense"></div>
+                  Fotokopi
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-danger-outline">Hapus</button>
+                </div>
+              </div>
+              <div class="category-item">
+                <div class="category-name">
+                  <div class="cat-dot expense"></div>
+                  Konsumsi rapat
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm btn-outline">Edit</button>
+                  <button class="btn btn-sm btn-danger-outline">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === ADMIN: LAPORAN === -->
+      <section id="admin-laporan" class="admin-section" style="display:none;">
+        <div class="summary-bar">
+          <div class="summary-item">
+            <div class="summary-item-label">Total Pemasukan</div>
+            <div class="summary-item-value income">Rp 4.500.000</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-item-label">Total Pengeluaran</div>
+            <div class="summary-item-value expense">Rp 2.100.000</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-item-label">Saldo Akhir</div>
+            <div class="summary-item-value balance">Rp 2.400.000</div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <div class="report-section-header">
+            <div class="report-section-title">Rekap April 2025</div>
+            <button class="btn btn-pdf">⬇ Unduh PDF</button>
+          </div>
+          <div class="report-row">
+            <span>Pemasukan</span>
+            <span class="tx-amount plus">Rp 1.500.000</span>
+          </div>
+          <div class="report-row">
+            <span>Pengeluaran</span>
+            <span class="tx-amount minus">Rp 700.000</span>
+          </div>
+          <div class="report-row bold">
+            <span>Saldo</span>
+            <span style="font-family:var(--font-mono);">Rp 800.000</span>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <div class="report-section-header">
+            <div class="report-section-title">Rekap Maret 2025</div>
+            <button class="btn btn-pdf">⬇ Unduh PDF</button>
+          </div>
+          <div class="report-row">
+            <span>Pemasukan</span>
+            <span class="tx-amount plus">Rp 1.200.000</span>
+          </div>
+          <div class="report-row">
+            <span>Pengeluaran</span>
+            <span class="tx-amount minus">Rp 600.000</span>
+          </div>
+          <div class="report-row bold">
+            <span>Saldo</span>
+            <span style="font-family:var(--font-mono);">Rp 600.000</span>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /page-admin -->
+
+
+<!-- =============================================
+     PAGE: BENDAHARA
+     ============================================= -->
+<div id="page-bendahara" class="page app-layout">
+
+  <!-- Sidebar Bendahara -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">E</div>
+      E-GREAT BENDAHARA
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" onclick="showBendaharaSection('dashboard')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="showBendaharaSection('input')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Input Transaksi
+      </div>
+      <div class="nav-item" onclick="showBendaharaSection('riwayat')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Riwayat
+      </div>
+      <div class="nav-item" onclick="showBendaharaSection('laporan')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Laporan
+      </div>
+      <div class="nav-section-label">Akun</div>
+      <div class="nav-item logout" onclick="goToLogin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Bendahara -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title" id="bendahara-page-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="user-badge">
+          <div class="avatar bendahara">BR</div>
+          Bendahara
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- === BENDAHARA: DASHBOARD === -->
+      <section id="bendahara-dashboard" class="bendahara-section">
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="stat-label">Pemasukan</div>
+            <div class="stat-value income">Rp 1.500.000</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            </div>
+            <div class="stat-label">Pengeluaran</div>
+            <div class="stat-value expense">Rp 700.000</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="stat-label">Saldo Kas</div>
+            <div class="stat-value balance">Rp 800.000</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Transaksi terbaru</div>
+            <span class="link-all" onclick="showBendaharaSection('riwayat')">Lihat semua</span>
+          </div>
+          <div class="card-body">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Jenis</th>
+                  <th>Jumlah</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tx-date">20 Apr</span></td>
+                  <td><span class="tx-desc">Iuran bulan April</span></td>
+                  <td><span class="badge badge-income">Pemasukan</span></td>
+                  <td><span class="tx-amount plus">+Rp 500.000</span></td>
+                  <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                </tr>
+                <tr>
+                  <td><span class="tx-date">18 Apr</span></td>
+                  <td><span class="tx-desc">Beli alat tulis</span></td>
+                  <td><span class="badge badge-expense">Pengeluaran</span></td>
+                  <td><span class="tx-amount minus">−Rp 150.000</span></td>
+                  <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                </tr>
+                <tr>
+                  <td><span class="tx-date">15 Apr</span></td>
+                  <td><span class="tx-desc">Fotokopi materi</span></td>
+                  <td><span class="badge badge-expense">Pengeluaran</span></td>
+                  <td><span class="tx-amount minus">−Rp 50.000</span></td>
+                  <td><button class="btn btn-sm btn-outline">Edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- === BENDAHARA: INPUT TRANSAKSI === -->
+      <section id="bendahara-input" class="bendahara-section" style="display:none;">
+        <div class="form-card">
+          <div style="margin-bottom:18px;">
+            <div class="form-label">Jenis Transaksi</div>
+            <div class="type-toggle">
+              <button class="type-toggle-btn active-income" id="toggle-income" onclick="setTxType('income')">Pemasukan</button>
+              <button class="type-toggle-btn" id="toggle-expense" onclick="setTxType('expense')">Pengeluaran</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tanggal</label>
+            <input type="date" class="form-control" value="2025-04-23" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Kategori</label>
+            <select class="form-select">
+              <option disabled selected>Pilih kategori...</option>
+              <option>Iuran kelas</option>
+              <option>Donasi</option>
+              <option>Dana kegiatan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Keterangan</label>
+            <input type="text" class="form-control" placeholder="masukkan keterangan..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Jumlah (Rp)</label>
+            <input type="number" class="form-control" placeholder="0" />
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-success">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Simpan
+            </button>
+            <button class="btn btn-outline">Batal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- === BENDAHARA: RIWAYAT === -->
+      <section id="bendahara-riwayat" class="bendahara-section" style="display:none;">
+        <div class="filter-tabs">
+          <button class="filter-tab active">Semua</button>
+          <button class="filter-tab">Pemasukan</button>
+          <button class="filter-tab">Pengeluaran</button>
+        </div>
+
+        <div class="card">
+          <div class="month-group-label">
+            <span class="month-label">April 2025</span>
+            <span class="month-count">4 transaksi</span>
+          </div>
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <td><span class="tx-date">20 Apr</span></td>
+                <td><span class="tx-desc">Iuran bulan April</span></td>
+                <td><span class="badge badge-income">Pemasukan</span></td>
+                <td><span class="tx-amount plus">+Rp 500.000</span></td>
+                <td><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+              <tr>
+                <td><span class="tx-date">18 Apr</span></td>
+                <td><span class="tx-desc">Beli alat tulis</span></td>
+                <td><span class="badge badge-expense">Pengeluaran</span></td>
+                <td><span class="tx-amount minus">−Rp 150.000</span></td>
+                <td><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+              <tr>
+                <td><span class="tx-date">15 Apr</span></td>
+                <td><span class="tx-desc">Fotokopi materi</span></td>
+                <td><span class="badge badge-expense">Pengeluaran</span></td>
+                <td><span class="tx-amount minus">−Rp 50.000</span></td>
+                <td><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+              <tr>
+                <td><span class="tx-date">10 Apr</span></td>
+                <td><span class="tx-desc">Iuran tambahan</span></td>
+                <td><span class="badge badge-income">Pemasukan</span></td>
+                <td><span class="tx-amount plus">+Rp 200.000</span></td>
+                <td><button class="btn btn-sm btn-outline">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- === BENDAHARA: LAPORAN === -->
+      <section id="bendahara-laporan" class="bendahara-section" style="display:none;">
+        <div class="summary-bar">
+          <div class="summary-item">
+            <div class="summary-item-label">Total Pemasukan</div>
+            <div class="summary-item-value income">Rp 1.500.000</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-item-label">Total Pengeluaran</div>
+            <div class="summary-item-value expense">Rp 700.000</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-item-label">Saldo Akhir</div>
+            <div class="summary-item-value balance">Rp 800.000</div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <div class="report-section-header">
+            <div class="report-section-title">Rekap April 2025</div>
+            <button class="btn btn-pdf">⬇ Unduh PDF</button>
+          </div>
+          <div class="report-row">
+            <span>Pemasukan</span>
+            <span class="tx-amount plus">Rp 700.000</span>
+          </div>
+          <div class="report-row">
+            <span>Pengeluaran</span>
+            <span class="tx-amount minus">Rp 200.000</span>
+          </div>
+          <div class="report-row bold">
+            <span>Saldo</span>
+            <span style="font-family:var(--font-mono);">Rp 500.000</span>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <div class="report-section-header">
+            <div class="report-section-title">Rekap Maret 2025</div>
+            <button class="btn btn-pdf">⬇ Unduh PDF</button>
+          </div>
+          <div class="report-row">
+            <span>Pemasukan</span>
+            <span class="tx-amount plus">Rp 800.000</span>
+          </div>
+          <div class="report-row">
+            <span>Pengeluaran</span>
+            <span class="tx-amount minus">Rp 500.000</span>
+          </div>
+          <div class="report-row bold">
+            <span>Saldo</span>
+            <span style="font-family:var(--font-mono);">Rp 300.000</span>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /page-bendahara -->
+
+
+<!-- =============================================
+     JAVASCRIPT
+     ============================================= -->
+<script>
+  // --- ROLE SELECTION ---
+  let selectedRole = 'admin';
+
+  function selectRole(role) {
+    selectedRole = role;
+    document.getElementById('role-admin').classList.toggle('active', role === 'admin');
+    document.getElementById('role-bendahara').classList.toggle('active', role === 'bendahara');
+  }
+
+  // --- LOGIN ---
+  function doLogin() {
+    document.getElementById('page-login').classList.remove('active');
+    if (selectedRole === 'admin') {
+      document.getElementById('page-admin').classList.add('active');
+    } else {
+      document.getElementById('page-bendahara').classList.add('active');
+    }
+  }
+
+  // --- LOGOUT ---
+  function goToLogin() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-login').classList.add('active');
+  }
+
+  // --- ADMIN NAVIGATION ---
+  const adminSections = ['dashboard', 'users', 'kategori', 'laporan'];
+  const adminTitles = {
+    dashboard: 'Dashboard',
+    users: 'Kelola User',
+    kategori: 'Pengaturan Kategori',
+    laporan: 'Laporan Keuangan'
+  };
+
+  function showAdminSection(name) {
+    adminSections.forEach(s => {
+      const el = document.getElementById('admin-' + s);
+      if (el) el.style.display = (s === name) ? '' : 'none';
+    });
+    document.getElementById('admin-page-title').textContent = adminTitles[name] || name;
+
+    // Update active nav
+    const navItems = document.querySelectorAll('#page-admin .nav-item');
+    const sectionMap = ['dashboard','users','kategori','laporan'];
+    navItems.forEach((item, i) => {
+      item.classList.remove('active');
+      if (sectionMap[i] === name) item.classList.add('active');
+    });
+  }
+
+  // --- BENDAHARA NAVIGATION ---
+  const bendaharaSections = ['dashboard', 'input', 'riwayat', 'laporan'];
+  const bendaharaTitles = {
+    dashboard: 'Dashboard',
+    input: 'Input Transaksi',
+    riwayat: 'Riwayat Transaksi',
+    laporan: 'Laporan Keuangan'
+  };
+
+  function showBendaharaSection(name) {
+    bendaharaSections.forEach(s => {
+      const el = document.getElementById('bendahara-' + s);
+      if (el) el.style.display = (s === name) ? '' : 'none';
+    });
+    document.getElementById('bendahara-page-title').textContent = bendaharaTitles[name] || name;
+
+    // Update active nav
+    const navItems = document.querySelectorAll('#page-bendahara .nav-item');
+    const sectionMap = ['dashboard','input','riwayat','laporan'];
+    navItems.forEach((item, i) => {
+      item.classList.remove('active');
+      if (sectionMap[i] === name) item.classList.add('active');
+    });
+  }
+
+  // --- TX TYPE TOGGLE ---
+  function setTxType(type) {
+    const inc = document.getElementById('toggle-income');
+    const exp = document.getElementById('toggle-expense');
+    inc.className = 'type-toggle-btn' + (type === 'income' ? ' active-income' : '');
+    exp.className = 'type-toggle-btn' + (type === 'expense' ? ' active-expense' : '');
+  }
+
+  // --- FILTER TABS ---
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      this.closest('.filter-tabs').querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
